@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0b0c0f;
+  --color-panel: #11131a;
+  --color-primary: #f3f4f6;
+  --color-muted: #b6bcc8;
+  --color-line: rgba(255,255,255,0.10);
+  --color-soft: rgba(255,255,255,0.06);
+  --color-accent: #ffffff;
+
+  --radius-custom: 16px;
+  
+  --shadow-custom: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Light Mode Overrides */
+:root[class~="light"] {
+  --color-background: #f0f2f5;
+  --color-panel: #f8f9fa;
+  --color-primary: #1a1c23;
+  --color-muted: #64748b;
+  --color-line: rgba(0,0,0,0.08);
+  --color-soft: rgba(0,0,0,0.03);
+  --color-accent: #0f172a;
+  --shadow-custom: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-primary antialiased transition-colors duration-300;
+    background-image: radial-gradient(900px 500px at 20% 0%, rgba(255,255,255,0.07), transparent 60%),
+                      radial-gradient(900px 500px at 80% 10%, rgba(255,255,255,0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  :root[class~="light"] body {
+    background-image: radial-gradient(900px 500px at 20% 0%, rgba(0,0,0,0.03), transparent 60%),
+                      radial-gradient(900px 500px at 80% 10%, rgba(0,0,0,0.02), transparent 55%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-[1100px] mx-auto px-5;
+  }
+}
