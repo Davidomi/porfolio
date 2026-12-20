@@ -8,4 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  preview: {
+    allowedHosts: ['davidomi.com', 'www.davidomi.com', 'porfolio.davidomi.com', 'www.porfolio.davidomi.com'],
+  },
 })

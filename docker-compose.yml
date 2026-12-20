@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+    container_name: porfolio_web
+    restart: unless-stopped
+    ports:
+      # 0.0.0.0 -> accesible desde el resto de la red local (movil, etc.),
+      # mismo criterio que mtgcolection.
+      - "${PORFOLIO_PORT:-4173}:80"
